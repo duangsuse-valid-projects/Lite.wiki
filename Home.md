@@ -1,1 +1,9 @@
-Welcome to the Lite wiki!
+Welcome to the Lite wiki! 欢迎来到 ~~碧蓝本子~~ 姿势库!
+
+## 做什么
+
+这里是制定 Lite 语言定义的地方，包括语法/执行模式/运算符含义/解释器状态设计等等
+
+## 然后呢
+
+看右边有制定的相应规则页面
