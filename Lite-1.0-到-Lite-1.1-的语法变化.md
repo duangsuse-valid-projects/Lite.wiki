@@ -40,6 +40,12 @@ layout << Button.new
 layout.addView(Button(ctx))
 ```
 
+#### Fallback 方法允许向类继承树上查找到 java.lang.Object
+
+```ruby
+def Object.eq? other
+  return self.equals other
+```
 
 #### 基于 range 的 for 和 range 支持
 
