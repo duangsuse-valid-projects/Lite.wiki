@@ -179,14 +179,16 @@ Lite def 目前可以使用带 '.' 的特殊 全局 标识符语法来创建特�
 
     def 到 Map<String, ?> (同时也是 Lite 的 Table) 中
 
+```
 a = { self: nil }
 def a.new(obj)
   a->self { obj: obj }
   a->print { print self.obj }
 aa = a.new 1 + 1
 aa.print()
-# 如果是 @a 就直接用
-# @a->new do |obj| 吧
+如果是 @a 就直接用
+@a->new do |obj| 吧
+```
 
     Java FFI 的用途
 
@@ -194,3 +196,24 @@ aa.print()
     为类创建方法 fallback join@java_lang_String
     为类创建 methodMissing Missing!java_lang_Object
     为对象创建单例方法 Singleton_(hashcode)
+
+# 字面值表示修改
+
+https://github.com/duangsuse/Lite/issues/1#issuecomment-386947676 写道：
+
+追加一个语法特性：
+
+String 字面量支持更多 escape
+
+参考 https://github.com/lice-lang/lice/blob/master/src/main/kotlin/org/lice/parse/Lexer.kt#L189
+
+参考 http://ice1000.org/2018/02/18/SyntaxDesign/ 里的尴尬情况，
+当然 Lite 的词法很简单，不存在此问题（String 字面就是 String 字面，当前版本也没有太多转义 而且转义是后来处理的，字符串在解析过程中也没有什么特殊处理，就是 '"' string data '"'）
+
+如果转义不对，Lite 的 Lexer 要失败报错（同时现在 Lexer 的错误检查也太弱了，得增强一下）
+
+对于 0x 0b 0o 这种数字字面量变换语法，也要支持（不是在分词器里，因为那里只认为数字是 [0-9] 到 一个空白字符结束）
+
+但 012345 这种令人费解的 8 进制语法不可以支持，不得不说这么设计的确很纸张....
+
+如果可能的话，Lexer 和 Parser 这种机械化的东西我会使用 JFlex/PEG.js|OHM.js 自动生成
