@@ -1,5 +1,14 @@
 ### Real lexical rules
 
+#### Blanks
+
+" \u000C\r\n\t"
+
+#### Comments
+
+> when 'no state'
+'#' comment '\n'
+
 #### Token type
 
 ##### Value token
@@ -9,8 +18,10 @@
 - NIL keyword `nil`
 - STRING value " data "
 
-String syntax sugar:
-- "Left${expression}Right" Left +:add (:lparen expression tokens ):rparen +:add Right
-- "Left$label Right" Left + identifier(label) + Right
+> String syntax sugar:
+  - "Left${expression}Right" Left +:add (:lparen expression tokens ):rparen +:add Right
+  - "Left$label Right" Left + identifier(label) + Right
+
+end
 
 - QUOTE value ' data '
