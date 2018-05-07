@@ -4,7 +4,7 @@ Work in progress, 也有可能不会出，因为 duangsuse 现在还太菜，不
 
 + PEG 是什么？
 
-__P__ arser __E__ xpression __G__ rammar, 一种描述解析器语法规则的语法
+__P__ arsing __E__ xpression __G__ rammar, 一种描述解析器语法规则的语法
 
 + 看起来怎么样？
 
