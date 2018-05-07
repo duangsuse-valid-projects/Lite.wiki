@@ -171,3 +171,26 @@ scope android
 scope android
   lay << Button(ctx)
 ```
+
+#### def 语法变更
+
+def 的特殊标识符（就是使用 '.' 语法的标识符）（对于一个 identifier 来说没有什么特殊的，但 Lite 目前不能解析带 '.' 的 identifier（和那个 '.' 操作符冲突了）
+Lite def 目前可以使用带 '.' 的特殊 全局 标识符语法来创建特殊的方法（在 Lite 内部表示为 全局上下文 的普通变量 java_lang_System!println xor@java_lang_Number $ xor Missing_java_lang_Object (Lite 那时不支持内部类, 这次应该会支持, 内部类的 $ 会被看作 .)）
+
+    def 到 Map<String, ?> (同时也是 Lite 的 Table) 中
+
+a = { self: nil }
+def a.new(obj)
+  a->self { obj: obj }
+  a->print { print self.obj }
+aa = a.new 1 + 1
+aa.print()
+# 如果是 @a 就直接用
+# @a->new do |obj| 吧
+
+    Java FFI 的用途
+
+    为类创建静态方法 fallback java_lang_System!getEnv
+    为类创建方法 fallback join@java_lang_String
+    为类创建 methodMissing Missing!java_lang_Object
+    为对象创建单例方法 Singleton_(hashcode)
