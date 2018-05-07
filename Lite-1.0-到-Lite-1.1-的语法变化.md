@@ -47,6 +47,10 @@ def Object.eq? other
   return self.equals other
 ```
 
+#### 基于对象 hash 的 singleton Fallback 方法
+
+> def System.out.cprintln
+
 #### 基于 range 的 for 和 range 支持
 
 > for i in 1..4
