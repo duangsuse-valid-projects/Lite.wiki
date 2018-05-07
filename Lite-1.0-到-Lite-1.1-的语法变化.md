@@ -92,9 +92,28 @@ length(0) puts "${input.text}"
 - ~~trace 1~~ trace 有何德能作为关键字
 - import 后面是不用加 '' 的 string
 
+#### 支持 or/and 操作符
 
+```ruby
+when a
+  is 1 or 2 or 3
+```
 
+#### 二元操作中支持数值类型自动提升 (参考 BeanShell)
 
+> Math.random + 1l
+
+BeanShell 的实现位置： https://github.com/beanshell/beanshell/blob/master/src/main/java/bsh/Primitive.java#L592
+
+Lite 目前支持手动提供要 cast 到的类型，也是复制粘贴了很多代码
+
+#### 修复 `as` 表达式
+
+> (1L as Integer) (Math.random as Float) 是预期的用途, 不是默认 Class#cast (当然也有这个功能，但应该优先处理数值(Number)类型)
+
+#### 支持 paren expression
+
+> 以上
 
 #### 其他
 
@@ -104,6 +123,8 @@ length(0) puts "${input.text}"
 
 - 写好 JavaDoc
 
+- 使用 Class#cast 解决编译器的 unchecked 问题
+
 - 为实现过程写尽可能多的注释
 
 - 完全测试（但不测试驱动开发）
@@ -111,3 +132,42 @@ length(0) puts "${input.text}"
 - 包装好，使用 CI（后事）
 
 - 为代码文本处理部分添加 Deflator 和 JsonAst 类
+
+### 部分 `1.1` 版本代码
+
+- https://github.com/duangsuse/Lite/issues/1#issuecomment-386884702
+
+```ruby
+foo = String()
+foo = 1 if Math.random > 0.5
+
+when foo
+  class String # getClass() == String
+    puts foo
+  class Double
+    puts "${foo}D"
+  is 1
+    exit()
+  is 0 or 2 or 3
+    puts()
+
+a = { self: nil }
+def a.new(obj)
+  a->self { obj: obj }
+  a->print { print self.obj }
+aa = a.new 1 + 1
+aa.print()
+# 如果是 @a 就直接用
+# @a->new do |obj| 吧
+
+# file a
+import android.widget
+
+scope android
+  def @LinearLayout.add(v)
+    self.addView(v)
+
+# file b
+scope android
+  lay << Button(ctx)
+```
