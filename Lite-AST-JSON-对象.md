@@ -19,6 +19,7 @@ __node__ 数据结构应该包含 __type, source, line, column__ 字段，也就
 #### 在 Lite 1.1 完成设计时, AST 树的组成成分（继承了 LiteNode 类）：
 
 + block: __(string)block_type, (string[])arg_name, (node[])child_node__
+> block type can be __toplev, brace_block, do_block, def_block, flow_block, loop_block, scope_block__
 + while_loop: __(node)condition, (block)block__
 + scope: __(string)label, (block)block__
 + index_let: __(node)lhs, (node)index, (node)value__
@@ -29,6 +30,7 @@ __node__ 数据结构应该包含 __type, source, line, column__ 字段，也就
 + for_loop: __(identifier)variable, (node)expression, (block)block__
 + def: __(identifier)label, (block)block___
 + call: __(string)call_type, (node)target, (node[])args__
+> call type can be __call, index, dot_operator, call_implicit, identifier__
 + assign: __(identifier)label, (node)value__
 + binary: __(node)lhs, (string)operator, (node)rhs__
 > binary operators: __| or in & and < > <= >= != == !== === << to + - * / % ** :: as__
