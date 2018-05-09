@@ -14,7 +14,7 @@ Welcome to the Lite wiki! 欢迎来到 ~~碧蓝本子~~ 姿势库!
 
 作者性格比较内向，这是 _real life_ 中
 
-作者的生活还算可以 ~~，不过母亲有比较平常的慢性病~~
+作者的生活还算可以 ~~77yM5LiN6L+H5q+N5Lqy5pyJ5q+U6L6D5bmz5bi455qE5oWi5oCn55eFCg==~~
 
 作者唯一比较好的文化科目是英语和 生物 _（2017 初三以下）_
 
