@@ -28,7 +28,7 @@ __node__ 数据结构应该包含 __type, source, line, column__ 字段，也就
 + identifier: __(boolean)is_local, (string)label__
 + for: __(identifier)variable, (node)expression, (block)block__
 + def: __(identifier)label, (block)block___
-+ call: __(identifier)label, (node[])args__
++ call: __(string)type, (identifier)label, (node[])args__
 + assign: __(identifier)label, (node)value__
 + binary: __(node)lhs, (string)operator, (node)rhs__
 > binary operators: __| or in & and < > <= >= != == !== === << to + - * / % ** :: as unary- ! ++ --__
