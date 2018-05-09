@@ -31,3 +31,22 @@ Welcome to the Lite wiki! 欢迎来到 ~~碧蓝本子~~ 姿势库!
 还有一个原因是 AndroluaJ 使用了 360 加壳，而作者是一个初中生，而 duangsuse 认识的学生都是热爱开源软件的，而 duangsuse 以为 AndroluaJ 作者是一个非常厉害的 dalao，后来发现 AndroluaJ 没有使用 Tokenizer 和 Parser 的输出，而 它实现的混合开发功能被 duangsuse 认为是实现起来不需要特别高的水平，反差导致 duangsuse 很气
 
 如果你想看到对比请看 [这个 issue comment](https://github.com/duangsuse/Lite/issues/2#issuecomment-387607943)
+
+## 好厉害我也想写一个
+
+__如果你的看法包含「好厉害」这个词，我想你可能至少要花一个月的时间学习相关知识，否则可能需要零散一两个星期的时间__
+__如果你的看法包含「真垃圾」「你就是想炫耀」这类词汇就立刻跟我说，我保证在合适的时候帮你消气，我现在很有时间__
+
+有些 dalao 的项目文章推荐你们看一下，另外国内知乎 ITEye 都有类似的圈子，国外 Telegram，StackOverflow 等也有，另外你还可以找论文搜索引擎要相关理论，不要跟我提酷安有没有，酷安不是研究什么技术的地方而且以前它也没那个资本讨论 PL 理论，而以后 geekapk.org 建设起来后也可能有这类话题
+
++ https://github.com/FrozenGene
++ https://github.com/imkiva
++ ~~https://github.com/ghost~~
++ https://github.com/ice1000
++ https://github.com/xiaq
++ https://github.com/losfair
++ covscript.cn
++ ice1000.org
++ https://github.com/losfair/luax
++ elvish.io
++ http://rednaxelafx.iteye.com/category/29010
