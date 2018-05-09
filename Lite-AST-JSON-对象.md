@@ -31,8 +31,9 @@ __node__ 数据结构应该包含 __type, source, line, column__ 字段，也就
 + call: __(string)call_type, (identifier)target_identifier, (node)target, (node[])args__
 + assign: __(identifier)label, (node)value__
 + binary: __(node)lhs, (string)operator, (node)rhs__
-> binary operators: __| or in & and < > <= >= != == !== === << to + - * / % ** :: as unary- ! ++ --__
+> binary operators: __| or in & and < > <= >= != == !== === << to + - * / % ** :: as__
 + unary: __(node)lhs, (string)operator__
+> unary operators: __unary- ! ++ --__
 + list: __(node[])initializer__
 + table: __(kv_pair)initializer__
 > kv_pair: __(string)key, (node)value__
