@@ -18,6 +18,8 @@ Welcome to the Lite wiki! 欢迎来到 ~~碧蓝本子~~ 姿势库!
 
 作者唯一比较好的文化科目是英语和 生物 _（2017 初三以下）_
 
+作者在酷安遇到一些同龄 AndroidDev 以后开始写代码，原来作者计划去做运维 ~~虽然之前是做运维的本事都没有~~
+
 作者的水平很不怎么样，基本只会 Java。 [Ruby](//ruby-lang.org)，[Rust](//rust-lang.org)，[Crystal](//crystal-lang.org)，[Bash](//gnu.org)，[Python/Boo](//python.org)，JavaScript，[Lua](//lua.org)，C，[C#](//mono-project.com)，Basic（看了一眼），Scheme（只看了一本儿童书，问题解决率高达 _5%_ ） 等
 
 作者对 __JVM 语言__ 的了解程度很不怎么样，他也不会 [Kotlin](http://kotlinlang.org/)，[Scala](//scala-lang.org)，[Haskell](//haskell-lang.org)，[Elixir](//elixir-lang.org)，[Erlang](//erlang.org) 等有高级特性和复杂类型系统/以解决并发问题闻名的语言
