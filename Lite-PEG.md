@@ -59,6 +59,8 @@ _ "whitespace"
 有的
 
 ```ohm
+// Complete Lite Desugared Syntax (Ohm PEG)
+
 // Lite parser by duangsuse, no rights reserved (lexical rules see https://ohmlang.github.io/editor)
 Lite {
   // The JavaScript lexical rules
@@ -84,7 +86,7 @@ Lite {
 
   comment = multiLineComment | singleLineComment
 
-  multiLineComment = "<####>" (~">####<" sourceCharacter)* ">####<"
+  multiLineComment = ">####<" (~"<####>" sourceCharacter)* "<####>"
   singleLineComment = "#" (~lineTerminator sourceCharacter)*
 
   identifier (an identifier) =  "@"? ~reservedWord identifierName
@@ -92,9 +94,11 @@ Lite {
 
   identifierStart = letter | "$" | "_"
                   | "\\" unicodeEscapeSequence -- escaped
+
   identifierPart = identifierStart | unicodeCombiningMark
                  | unicodeDigit | unicodeConnectorPunctuation
                  | "\u200C" | "\u200D"
+
   letter += unicodeCategoryNl
   unicodeCategoryNl
     = "\u2160".."\u2182" | "\u3007" | "\u3021".."\u3029"
@@ -124,6 +128,7 @@ Lite {
 
   literal = nullLiteral | booleanLiteral | numericLiteral
           | stringLiteral
+
   nullLiteral = "nil" ~identifierPart
   booleanLiteral = ("true" | "false") ~identifierPart
 
@@ -218,26 +223,29 @@ Lite {
   import = "import" ~identifierPart
   to = "to" ~identifierPart
 
-  // end of javascript lexical rules
+  // end of modified javascript lexical rules
 
   // start of expressions
 
   // lite operator precedence
-  // |
-  // &
+  // | or in
+  // & and
   // < > <= >= != == !== ===
   // <<
   // to
   // + -
   // * / %
-  // ** . :: as in
-  // - ! ++ --
+  // ** :: as
+  // Unary- ! ++ -- .
+
+  // left recursion
   Exp
     = OrExp
 
   OrExp
     = OrExp "|" AndExp -- or
-    | OrExp or AndExp -- orKeyword
+    | OrExp or AndExp  -- orKeyword
+    | OrExp in AndExp  -- in
     | AndExp
 
   AndExp
@@ -246,10 +254,10 @@ Lite {
     | RelationExp
 
   RelationExp
-    = RelationExp "<" ShiftExp   -- greaterThan
-    | RelationExp ">" ShiftExp   -- lessThan
-    | RelationExp "<=" ShiftExp  -- greaterEqual
-    | RelationExp ">=" ShiftExp  -- lessEqual
+    = RelationExp "<" ShiftExp   -- lessThan
+    | RelationExp ">" ShiftExp   -- greaterThan
+    | RelationExp "<=" ShiftExp  -- lessEqual
+    | RelationExp ">=" ShiftExp  -- greaterEqual
     | RelationExp "!=" ShiftExp  -- notEqual
     | RelationExp "==" ShiftExp  -- equal
     | RelationExp "!==" ShiftExp -- notFullEqual
@@ -278,8 +286,7 @@ Lite {
   ExpExp
     = ExpExp "**" ExpExp      -- power
     | ExpExp "::" identifier  -- square
-    | ExpExp as identifier  -- as
-    | ExpExp in ExpExp      -- in
+    | ExpExp as identifier    -- as
     | PriExp
 
   PriExp
@@ -293,14 +300,14 @@ Lite {
     | LiteExpr             -- liteExp
 
   LiteExpr
-    = List | Table | BracketBlock | DoBlock
+    = List | Table | BraceBlock | DoBlock
 
   Divider
     = (", " | " " | ",")
 
   List
-    = "[" ExpList "]"     -- simpleList
-    | ":[" ExpList "]"    -- wordList
+    =  "[" ExpList "]"                    -- simpleList
+    | ":[" (~"]" sourceCharacter)* "]"    -- wordList
 
   ExpList
   = (Divider? Exp)*
@@ -309,7 +316,7 @@ Lite {
     = "{" KvList "}"
 
   KvList
-    = (identifier ":" ("," | "\n"))*
+    = (identifier ":" Exp ("," | "\n")?)*
 
   Call
     = Call "(" ExpList ")"  -- call
@@ -318,11 +325,11 @@ Lite {
     | Call ExpList          -- callEasy
     | identifier ~"="       -- justIdentifier
 
-  BracketBlock
-    = "{" NameListB? (":" SimpleStatement)* "}"
+  BraceBlock
+    = "{" NameListB? (":"? SimpleStatement)* "}"
 
   NameList
-    = "(" (Divider? identifier)* ")"
+    = "("? (Divider? identifier)* ")"?
 
   NameListB
     = "|" (Divider? identifier)* "|"
@@ -393,7 +400,7 @@ Lite {
   If
     = if Exp sc Block                -- simpleEnd
     | if Exp sc CompStmt else Block  -- ifElse
-    | if Exp sc CompStmt (elif Exp sc CompStmt)* (else CompStmt)? endKeyword -- ifElif
+    | if Exp sc CompStmt (elif Exp sc CompStmt)* (else CompStmt)? endKeyword  -- ifElif
 
   Block
     = CompStmt endKeyword
@@ -401,4 +408,5 @@ Lite {
   CompStmt
     = (Statement sc?)*
 }
+
 ```
