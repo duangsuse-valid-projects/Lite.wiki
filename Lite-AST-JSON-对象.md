@@ -1,0 +1,41 @@
+### Lite AST JSON 序列化方式
+
+#### 前言：为什么要支持 AST 的 JSON 序列化
+
+最重要的理由是 __Lite__ 目前使用 __ohm.js__ 作为自己的解析器，而在 _Java_ 和 _JavaScript_ 之间使用 __Android WebView__ 只能找到传递字符串的方法，选择一个序列化方法来传递语法树数据结构是最好的解决方案，__JSON__ 作为 _JavaScript_ 内建的序列化方式，是 __Lite AST__ 最好的序列化选择
+
+其他的理由可能是使用 JSON 能 __提高已转换脚本的加载速度__ ，以及进一步 __模块化解释器和缩减不必要的体积__ ，另外还有 _ohm.js_ 的匹配结果和真正的 _AST_ 还有出入，需要再次处理以构建真正的 _Lite AST_
+
+#### 字段命名风格
+
+`snake_case`
+
+包含一组数据的，不使用复数形式，尽可能不使用缩写
+
+#### AST 数据结构
+
+__node__ 数据结构应该包含 __type, source, line, column__ 字段，也就是说每个 AST 树节点都有自己的 __类型/载入文件/行/列号信息_
+
+#### 在 Lite 1.1 完成设计时, AST 树的组成成分（继承了 LiteNode 类）：
+
++ block: __(string[])arg_name, (node[])child_node__
++ while_loop: __(node)condition, (block)block__
++ scope: __(block)block__
++ index_let: __(node)lhs, (node)index, (node)value__
++ index: __(node)lhs, (node)index__
++ if: __(node)condition, (block)branch_if, (elif_branch)branch_elif, (block)branch_else__
+> elif_branch: __(node)condition, (block)block__
++ identifier: __(boolean)is_local, (string)label__
++ for: __(identifier)variable, (node)expression, (block)block__
++ def: __(identifier)label, (block)block___
++ call: __(identifier)label, (node[])args__
++ assign: __(identifier)label, (node)value__
++ binary: __(node)lhs, (string)operator, (node)rhs__
+> binary operators: ____
++ unary: __(node)lhs, (string)operator__
++ list: __(node[])initializer__
++ table: __(kv_pair)initializer__
+> kv_pair: __(identifier)key, (node)value__
++ value: 
+> value can be __true, false, nil, number, string__
++ arrow: __(node)lhs, (string)rhs, (node)value__
