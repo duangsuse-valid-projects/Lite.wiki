@@ -45,3 +45,32 @@ __node__ 数据结构应该包含 __type, source, line, column__ 字段，也就
 + next
 + import: __(string)data__
 + require: __(string)data__
+
+#### 范例
+
+```ruby
+@a = 2
+b = "Hello"
+System.out.println b
+```
+
+```json
+{
+  type: 'block',
+  file: 'example.lite',
+  line: 0,
+  column: 0,
+  block_type: 'toplevel',
+  arg_name: [],
+  child_node: [
+    {
+      type: 'assign',
+      // debugging field ommited
+      label: { type: 'identifier', is_local: true, label: 'a' },
+      value: { type: 'value', value: 2 }
+    },
+    {},
+    {}
+  ]
+}
+```
