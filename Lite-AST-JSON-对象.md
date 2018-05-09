@@ -18,7 +18,7 @@ __node__ 数据结构应该包含 __type, source, line, column__ 字段，也就
 
 #### 在 Lite 1.1 完成设计时, AST 树的组成成分（继承了 LiteNode 类）：
 
-+ block: __(string[])arg_name, (node[])child_node__
++ block: __(string)block_type, (string[])arg_name, (node[])child_node__
 + while_loop: __(node)condition, (block)block__
 + scope: __(string)label, (block)block__
 + index_let: __(node)lhs, (node)index, (node)value__
@@ -26,16 +26,16 @@ __node__ 数据结构应该包含 __type, source, line, column__ 字段，也就
 + if: __(node)condition, (block)branch_if, (elif_branch)branch_elif, (block)branch_else__
 > elif_branch: __(node)condition, (block)block__
 + identifier: __(boolean)is_local, (string)label__
-+ for: __(identifier)variable, (node)expression, (block)block__
++ for_loop: __(identifier)variable, (node)expression, (block)block__
 + def: __(identifier)label, (block)block___
-+ call: __(string)type, (identifier)label, (node[])args__
++ call: __(string)call_type, (identifier)label, (node[])args__
 + assign: __(identifier)label, (node)value__
 + binary: __(node)lhs, (string)operator, (node)rhs__
 > binary operators: __| or in & and < > <= >= != == !== === << to + - * / % ** :: as unary- ! ++ --__
 + unary: __(node)lhs, (string)operator__
 + list: __(node[])initializer__
 + table: __(kv_pair)initializer__
-> kv_pair: __(identifier)key, (node)value__
+> kv_pair: __(string)key, (node)value__
 + value: __(object)value__
 > value can be __true, false, nil, number, string__
 + arrow: __(node)lhs, (string)rhs, (node)value__
