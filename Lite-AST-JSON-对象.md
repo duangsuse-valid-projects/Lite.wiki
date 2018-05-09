@@ -14,13 +14,13 @@
 
 #### AST 数据结构
 
-__node__ 数据结构应该包含 __type, source, line, column__ 字段，也就是说每个 AST 树节点都有自己的 __类型/载入文件/行/列号信息_
+__node__ 数据结构应该包含 __type, source, line, column__ 字段，也就是说每个 AST 树节点都有自己的 __类型/载入文件/行/列号信息__
 
 #### 在 Lite 1.1 完成设计时, AST 树的组成成分（继承了 LiteNode 类）：
 
 + block: __(string[])arg_name, (node[])child_node__
 + while_loop: __(node)condition, (block)block__
-+ scope: __(block)block__
++ scope: __(string)label, (block)block__
 + index_let: __(node)lhs, (node)index, (node)value__
 + index: __(node)lhs, (node)index__
 + if: __(node)condition, (block)branch_if, (elif_branch)branch_elif, (block)branch_else__
@@ -31,11 +31,17 @@ __node__ 数据结构应该包含 __type, source, line, column__ 字段，也就
 + call: __(identifier)label, (node[])args__
 + assign: __(identifier)label, (node)value__
 + binary: __(node)lhs, (string)operator, (node)rhs__
-> binary operators: ____
+> binary operators: __| or in & and < > <= >= != == !== === << to + - * / % ** :: as unary- ! ++ --__
 + unary: __(node)lhs, (string)operator__
 + list: __(node[])initializer__
 + table: __(kv_pair)initializer__
 > kv_pair: __(identifier)key, (node)value__
-+ value: 
++ value: __(object)value__
 > value can be __true, false, nil, number, string__
 + arrow: __(node)lhs, (string)rhs, (node)value__
++ return: __(node)value__
+
++ break
++ next
++ import: __(string)data__
++ require: __(string)data__
