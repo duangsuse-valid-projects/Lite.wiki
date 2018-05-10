@@ -14,11 +14,11 @@
 
 #### AST 数据结构
 
-__node__ 数据结构应该包含 __type, ~~source, line, column~~, position__ 字段，也就是说每个 AST 树节点都有自己的 __类型/载入文件/行/列号信息__
+__node__ 数据结构应该包含 __type, source, line, column__ 字段，也就是说每个 AST 树节点都有自己的 __类型/载入文件/行/列号信息__
 
 #### 在 Lite 1.1 完成设计时, AST 树的组成成分（继承了 LiteNode 类）：
 
-+ compstmt: __(node[])child_node__
++ compstmt: __(node[])stmt__
 + block: __(string)block_type, (string[])arg_name, (compstmt)body__
 > block type can be __toplev, brace_block, do_block, def_block, flow_block, loop_block, scope_block__
 + while_loop: __(node)condition, (block)block__
